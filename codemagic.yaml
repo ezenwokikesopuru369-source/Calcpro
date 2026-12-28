@@ -15,6 +15,32 @@ workflows:
         script: |
           flutter create --platforms=android --org com.calcpro .
 
+      - name: Configure AdMob
+        script: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("android/app/src/main/AndroidManifest.xml")
+          content = path.read_text()
+
+          content = content.replace(
+              "<application",
+              '<application\n'
+              '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>',
+              1
+          )
+
+          path.write_text(content)
+          PY
+
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+
+      - name: Build CalcPro APK
+        script: |
+          flutter build apk --release
+
       - name: Get Flutter packages
         script: |
           flutter pub get
