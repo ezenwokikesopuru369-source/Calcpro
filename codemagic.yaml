@@ -15,31 +15,31 @@ workflows:
         script: |
           flutter create --platforms=android --org com.calcpro .
 
+      
       - name: Configure AdMob
         script: |
           python3 - <<'PY'
           from pathlib import Path
+          import xml.etree.ElementTree as ET
 
           path = Path("android/app/src/main/AndroidManifest.xml")
-          content = path.read_text()
+          ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
 
-          content = content.replace(
-              "<application",
-              '<application\n'
-              '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>',
-              1
-          )
+          tree = ET.parse(path)
+          root = tree.getroot()
 
-          path.write_text(content)
+          android = "{http://schemas.android.com/apk/res/android}"
+          application = root.find("application")
+
+          if application is None:
+              raise Exception("Application tag not found")
+
+          meta = ET.SubElement(application, "meta-data")
+          meta.set(android + "name", "com.google.android.gms.ads.APPLICATION_ID")
+          meta.set(android + "value", "ca-app-pub-3940256099942544~3347511713")
+
+          tree.write(path, encoding="utf-8", xml_declaration=True)
           PY
-
-      - name: Get Flutter packages
-        script: |
-          flutter pub get
-
-      - name: Build CalcPro APK
-        script: |
-          flutter build apk --release
 
       - name: Get Flutter packages
         script: |
