@@ -1,4 +1,5 @@
 
+
 workflows:
   calcpro-android:
     name: CalcPro Android Build
@@ -22,5 +23,5 @@ workflows:
           flutter build apk --release
 
     artifacts:
-  - build/**/outputs/apk/**/*.apk
-      
+      - build/**/outputs/apk/**/*.apk
+
