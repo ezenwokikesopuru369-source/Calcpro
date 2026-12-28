@@ -16,6 +16,7 @@ workflows:
           flutter create --platforms=android --org com.calcpro .
 
       
+      
       - name: Configure AdMob
         script: |
           python3 - <<'PY'
@@ -28,15 +29,25 @@ workflows:
           tree = ET.parse(path)
           root = tree.getroot()
 
-          android = "{http://schemas.android.com/apk/res/android}"
+          ns = "{http://schemas.android.com/apk/res/android}"
           application = root.find("application")
 
           if application is None:
               raise Exception("Application tag not found")
 
-          meta = ET.SubElement(application, "meta-data")
-          meta.set(android + "name", "com.google.android.gms.ads.APPLICATION_ID")
-          meta.set(android + "value", "ca-app-pub-3940256099942544~3347511713")
+          app_id = "com.google.android.gms.ads.APPLICATION_ID"
+          meta = None
+
+          for item in application.findall("meta-data"):
+              if item.get(ns + "name") == app_id:
+                  meta = item
+                  break
+
+          if meta is None:
+              meta = ET.SubElement(application, "meta-data")
+
+          meta.set(ns + "name", app_id)
+          meta.set(ns + "value", "ca-app-pub-3940256099942544~3347511713")
 
           tree.write(path, encoding="utf-8", xml_declaration=True)
           PY
