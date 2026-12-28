@@ -1,0 +1,26 @@
+
+workflows:
+  calcpro-android:
+    name: CalcPro Android Build
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+
+    environment:
+      flutter: stable
+
+    scripts:
+      - name: Generate Android project
+        script: |
+          flutter create --platforms=android --org com.calcpro .
+
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+
+      - name: Build CalcPro APK
+        script: |
+          flutter build apk --release
+
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+      
