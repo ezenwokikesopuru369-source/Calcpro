@@ -54,7 +54,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
 
   @override
   void initState() {
-    super.initState(),
+    super.initState();
   }
 
   void loadBanner() {
