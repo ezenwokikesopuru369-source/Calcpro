@@ -53,28 +53,40 @@ class _CalculatorPageState extends State<CalculatorPage> {
     });
   }
 
-  void calculate() {
-    try {
-      if (expression.isEmpty) return;
+  
+void calculate() {
+  try {
+    if (expression.isEmpty) return;
 
-      final parser = Parser();
-      final parsed = parser.parse(expression);
-      final answer = parsed.evaluate(
-        EvaluationType.REAL,
-        ContextModel(),
-      );
+    String calculation = expression
+        .replaceAll('×', '*')
+        .replaceAll('÷', '/');
 
-      if (!answer.isFinite) {
-        result = 'Error';
-      } else {
-        result = answer == answer.roundToDouble()
-            ? answer.toInt().toString()
-            : answer.toStringAsPrecision(10);
-      }
-    } catch (_) {
+    // Convert percentages such as 50% to 50/100.
+    calculation = calculation.replaceAllMapped(
+      RegExp(r'(\d+\.?\d*)%'),
+      (match) => '(${match.group(1)}/100)',
+    );
+
+    final parser = Parser();
+    final parsed = parser.parse(calculation);
+
+    final answer = parsed.evaluate(
+      EvaluationType.REAL,
+      ContextModel(),
+    );
+
+    if (!answer.isFinite) {
       result = 'Error';
+    } else {
+      result = answer == answer.roundToDouble()
+          ? answer.toInt().toString()
+          : answer.toStringAsPrecision(10);
     }
+  } catch (_) {
+    result = 'Error';
   }
+}
 
   Widget buildButton(String text, {Color? color}) {
     return Expanded(
