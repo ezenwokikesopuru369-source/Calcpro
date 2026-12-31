@@ -350,13 +350,14 @@ calculation = calculation.replaceAllMapped(
                   mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text(
-                      expression,
-                      style: const TextStyle(
-                        color: Colors.white54,
-                        fontSize: 24,
-                      ),
-                    ),
+                    if (!showOnlyAnswer)
+  Text(
+    expression,
+    style: const TextStyle(
+      color: Colors.white54,
+      fontSize: 24,
+    ),
+  ),
                     const SizedBox(height: 12),
                     FittedBox(
                       child: Text(
