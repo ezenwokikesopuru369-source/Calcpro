@@ -481,13 +481,14 @@ calculation = calculation.replaceAllMapped(
       backgroundColor: background,
       appBar: AppBar(
         backgroundColor: background,
-        title: const Text(
-          'CalcPro',
-          style: TextStyle(
-            fontSize: 25,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        title: Text(
+  'CalcPro',
+  style: TextStyle(
+    fontSize: 25,
+    fontWeight: FontWeight.bold,
+    color: textColor,
+  ),
+),
         actions: [
         actions: [
   IconButton(
