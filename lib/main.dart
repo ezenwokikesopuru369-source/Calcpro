@@ -233,58 +233,92 @@ calculation = calculation.replaceAllMapped(
       }).toList(),
     );
   }
-
+  
   void showHistory() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: surface,
-      builder: (context) {
-        return SizedBox(
-          height: 400,
-          child: Column(
-            children: [
-              const Padding(
-                padding: EdgeInsets.all(18),
-                child: Text(
-                  'Calculation History',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: rose,
+  showModalBottomSheet(
+    context: context,
+    backgroundColor: surface,
+    builder: (context) {
+      return StatefulBuilder(
+        builder: (context, modalSetState) {
+          return SizedBox(
+            height: 400,
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Row(
+                    mainAxisAlignment:
+                        MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Calculation History',
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: rose,
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          setState(() {
+                            history.clear();
+                          });
+                          modalSetState(() {});
+                        },
+                        child: const Text(
+                          'Clear All',
+                          style: TextStyle(color: rose),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-              Expanded(
-                child: history.isEmpty
-                    ? const Center(
-                        child: Text('No history yet'),
-                      )
-                    : ListView.builder(
-                        itemCount: history.length,
-                        itemBuilder: (context, index) {
-                          return ListTile(
-                            title: Text(history[index]),
-                            onTap: () {
-                              setState(() {
-                                expression = history[index]
-                                    .split(' = ')[0];
-                                result = history[index]
-                                    .split(' = ')[1];
-                                showOnlyAnswer = false;
-                              });
-                              Navigator.pop(context);
-                            },
-                          );
-                        },
-                      ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
+                Expanded(
+                  child: history.isEmpty
+                      ? const Center(
+                          child: Text('No history yet'),
+                        )
+                      : ListView.builder(
+                          itemCount: history.length,
+                          itemBuilder: (context, index) {
+                            return ListTile(
+                              title: Text(history[index]),
+                              trailing: IconButton(
+                                icon: const Icon(
+                                  Icons.delete_outline,
+                                  color: rose,
+                                ),
+                                onPressed: () {
+                                  setState(() {
+                                    history.removeAt(index);
+                                  });
+                                  modalSetState(() {});
+                                },
+                              ),
+                              onTap: () {
+                                setState(() {
+                                  expression = history[index]
+                                      .split(' = ')[0];
+                                  result = history[index]
+                                      .split(' = ')[1];
+                                  showOnlyAnswer = false;
+                                });
+                                Navigator.pop(context);
+                              },
+                            );
+                          },
+                        ),
+                ),
+              ],
+            ),
+          );
+        },
+      );
+    },
+  );
   }
-
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
