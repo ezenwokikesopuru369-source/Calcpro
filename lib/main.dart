@@ -84,7 +84,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
 
       String calculation = expression;
 
-      calculation = calculation.replaceAll(
+      calculation = calculation.replaceAllMapped(
         RegExp(r'sin\(([^()]*)\)'),
         (match) {
           double x = double.parse(match.group(1)!);
@@ -93,7 +93,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
         },
       );
 
-      calculation = calculation.replaceAll(
+      calculation = calculation.replaceAllMapped(
         RegExp(r'cos\(([^()]*)\)'),
         (match) {
           double x = double.parse(match.group(1)!);
@@ -102,7 +102,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
         },
       );
 
-      calculation = calculation.replaceAll(
+      calculation = calculation.replaceAllMapped(
         RegExp(r'tan\(([^()]*)\)'),
         (match) {
           double x = double.parse(match.group(1)!);
@@ -111,14 +111,14 @@ class _CalculatorPageState extends State<CalculatorPage> {
         },
       );
 
-      calculation = calculation.replaceAll(
+      calculation = calculation.replaceAllMapped(
         RegExp(r'log\(([^()]*)\)'),
         (match) => math.log(
           double.parse(match.group(1)!),
         ).toString(),
       );
 
-      calculation = calculation.replaceAll(
+      calculation = calculation.replaceAllMapped(
         RegExp(r'ln\(([^()]*)\)'),
         (match) => math.log(
           double.parse(match.group(1)!),
