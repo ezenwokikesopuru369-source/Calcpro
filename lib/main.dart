@@ -291,11 +291,14 @@ calculation = calculation.replaceAllMapped(
                       ),
                       TextButton(
                         onPressed: () {
-                          setState(() {
-                            history.clear();
-                          });
+                         setState(() {
+                          history.clear();
+                        });
+
+                          saveHistoryToStorage();
                           modalSetState(() {});
-                        },
+                     },    
+                        
                         child: const Text(
                           'Clear All',
                           style: TextStyle(color: rose),
@@ -323,6 +326,7 @@ calculation = calculation.replaceAllMapped(
                                   setState(() {
                                     history.removeAt(index);
                                   });
+                                  saveHistoryToStorage();
                                   modalSetState(() {});
                                 },
                               ),
