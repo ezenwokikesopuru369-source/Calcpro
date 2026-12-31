@@ -9,9 +9,6 @@ void main() {
   runApp(const CalcProApp());
 }
 
-const Color background = Color(0xFF080808);
-const Color surface = Color(0xFF181818);
-const Color rose = Color(0xFFFF3B70);
 
 class CalcProApp extends StatelessWidget {
   const CalcProApp({super.key});
@@ -34,6 +31,37 @@ class CalculatorPage extends StatefulWidget {
 }
 
 class _CalculatorPageState extends State<CalculatorPage> {
+  int selectedTheme = 0;
+
+Color get background {
+  if (selectedTheme == 1) {
+    return const Color(0xFFF4F4F4);
+  }
+  if (selectedTheme == 2) {
+    return const Color(0xFF101B15);
+  }
+  return const Color(0xFF080808);
+}
+
+Color get surface {
+  if (selectedTheme == 1) {
+    return const Color(0xFFFFFFFF);
+  }
+  if (selectedTheme == 2) {
+    return const Color(0xFF17251E);
+  }
+  return const Color(0xFF181818);
+}
+
+Color get rose {
+  if (selectedTheme == 1) {
+    return const Color(0xFFD93665);
+  }
+  if (selectedTheme == 2) {
+    return const Color(0xFF65D99A);
+  }
+  return const Color(0xFFFF3B70);
+}
   String expression = '';
   String result = '0';
   bool scientific = false;
@@ -46,8 +74,22 @@ class _CalculatorPageState extends State<CalculatorPage> {
 void initState() {
   super.initState();
   loadHistory();
+  loadTheme();
+}
+Future<void> loadTheme() async {
+  final prefs = await SharedPreferences.getInstance();
+
+  if (!mounted) return;
+
+  setState(() {
+    selectedTheme = prefs.getInt('calc_theme') ?? 0;
+  });
 }
 
+Future<void> saveTheme() async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setInt('calc_theme', selectedTheme);
+}
 Future<void> loadHistory() async {
   final prefs = await SharedPreferences.getInstance();
 
