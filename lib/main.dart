@@ -68,8 +68,6 @@ if (value != 'DEL') {
       } else {
         calculate(saveHistory: false);
       }
-    } else if (value == '=') {
-      calculate();
     } else if (value == 'x²') {
       expression += '^2';
       calculate(saveHistory: false);
