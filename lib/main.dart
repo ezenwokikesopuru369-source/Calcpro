@@ -42,6 +42,33 @@ class _CalculatorPageState extends State<CalculatorPage> {
 
   final List<String> history = [];
 
+  @override
+void initState() {
+  super.initState();
+  loadHistory();
+}
+
+Future<void> loadHistory() async {
+  final prefs = await SharedPreferences.getInstance();
+
+  final savedHistory =
+      prefs.getStringList('calc_history') ?? [];
+
+  if (!mounted) return;
+
+  setState(() {
+    history
+      ..clear()
+      ..addAll(savedHistory);
+  });
+}
+
+Future<void> saveHistoryToStorage() async {
+  final prefs = await SharedPreferences.getInstance();
+
+  await prefs.setStringList('calc_history', history);
+}
+
   
 void press(String value) {
   setState(() {
