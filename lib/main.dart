@@ -62,6 +62,17 @@ Color get rose {
   }
   return const Color(0xFFFF3B70);
 }
+  Color get textColor {
+  return selectedTheme == 1
+      ? const Color(0xFF222222)
+      : Colors.white;
+}
+
+Color get mutedTextColor {
+  return selectedTheme == 1
+      ? Colors.black54
+      : Colors.white54;
+}
   String expression = '';
   String result = '0';
   bool scientific = false;
@@ -270,7 +281,7 @@ calculation = calculation.replaceAllMapped(
             onPressed: () => press(text),
             style: ElevatedButton.styleFrom(
               backgroundColor: color ?? surface,
-              foregroundColor: Colors.white,
+              foregroundColor: textColor,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -306,6 +317,73 @@ calculation = calculation.replaceAllMapped(
         return buildButton(button, color: color);
       }).toList(),
     );
+  }
+  void showThemeSelector() {
+  showModalBottomSheet(
+    context: context,
+    backgroundColor: surface,
+    builder: (context) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(18),
+            child: Text(
+              'Choose Calculator Theme',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: rose,
+              ),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.dark_mode),
+            title: const Text('Midnight Rose'),
+            trailing: selectedTheme == 0
+                ? Icon(Icons.check, color: rose)
+                : null,
+            onTap: () {
+              setState(() {
+                selectedTheme = 0;
+              });
+              saveTheme();
+              Navigator.pop(context);
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.light_mode),
+            title: const Text('Clean Light'),
+            trailing: selectedTheme == 1
+                ? Icon(Icons.check, color: rose)
+                : null,
+            onTap: () {
+              setState(() {
+                selectedTheme = 1;
+              });
+              saveTheme();
+              Navigator.pop(context);
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.eco),
+            title: const Text('Emerald'),
+            trailing: selectedTheme == 2
+                ? Icon(Icons.check, color: rose)
+                : null,
+            onTap: () {
+              setState(() {
+                selectedTheme = 2;
+              });
+              saveTheme();
+              Navigator.pop(context);
+            },
+          ),
+          const SizedBox(height: 15),
+        ],
+      );
+    },
+  );
   }
   
   void showHistory() {
