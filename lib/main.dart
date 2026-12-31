@@ -270,6 +270,7 @@ calculation = calculation.replaceAllMapped(
                                     .split(' = ')[0];
                                 result = history[index]
                                     .split(' = ')[1];
+                                showOnlyAnswer = false;
                               });
                               Navigator.pop(context);
                             },
