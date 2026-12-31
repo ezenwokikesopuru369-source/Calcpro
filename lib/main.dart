@@ -44,6 +44,15 @@ class _CalculatorPageState extends State<CalculatorPage> {
   
 void press(String value) {
   setState(() {
+    if (value == '=') {
+  calculate();
+  showOnlyAnswer = true;
+  return;
+}
+
+if (value != 'DEL') {
+  showOnlyAnswer = false;
+}
     if (value == 'AC') {
       expression = '';
       result = '0';
