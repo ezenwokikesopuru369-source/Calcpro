@@ -200,13 +200,15 @@ calculation = calculation.replaceAllMapped(
             ? answer.toInt().toString()
             : answer.toStringAsPrecision(10);
 
-        if (saveHistory) {
+       if (saveHistory) {
   history.insert(0, '$expression = $result');
 
   if (history.length > 30) {
     history.removeLast();
   }
-        }
+
+  saveHistoryToStorage();
+       }
       }
     } catch (_) {
   if (saveHistory) {
