@@ -272,36 +272,36 @@ calculation = calculation.replaceAllMapped(
 }
 }
   Widget buildButton(String text, {Color? color}) {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.all(4),
-        child: SizedBox(
-          height: 58,
-          child: ElevatedButton(
-            onPressed: () => press(text),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: color ?? surface,
-              foregroundColor: textColor,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              elevation: 0,
+  return Expanded(
+    child: Padding(
+      padding: const EdgeInsets.all(4),
+      child: SizedBox(
+        height: 58,
+        child: ElevatedButton(
+          onPressed: () => press(text),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: color ?? surface,
+            foregroundColor: textColor,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
             ),
-            child: FittedBox(
-              child: Text(
-                text,
-                style: const TextStyle(
-                  fontSize: 19,
-                  fontWeight: FontWeight.w600,
-                ),
+            elevation: 0,
+          ),
+          child: FittedBox(
+            child: Text(
+              text,
+              style: TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.w600,
+                color: textColor,
               ),
             ),
           ),
         ),
       ),
-    );
-  }
-
+    ),
+  );
+}
   Widget buildRow(List<String> buttons) {
   return Row(
     children: buttons.map((button) {
