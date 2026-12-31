@@ -56,6 +56,7 @@ if (value != 'DEL') {
     if (value == 'AC') {
       expression = '';
       result = '0';
+      showOnlyAnswer = false;
     } else if (value == 'DEL') {
       if (expression.isNotEmpty) {
         expression =
