@@ -477,7 +477,11 @@ calculation = calculation.replaceAllMapped(
   
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+     return Theme(
+  data: selectedTheme == 1
+      ? ThemeData.light()
+      : ThemeData.dark(),
+  child: Scaffold(
       backgroundColor: background,
       appBar: AppBar(
         backgroundColor: background,
@@ -488,7 +492,7 @@ calculation = calculation.replaceAllMapped(
     fontWeight: FontWeight.bold,
     color: textColor,
   ),
-),
+);
         actions: [
         actions: [
   IconButton(
