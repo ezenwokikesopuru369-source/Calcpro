@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:math_expressions/math_expressions.dart';
+import 'dart:math' as math;
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,6 +35,10 @@ class CalculatorPage extends StatefulWidget {
 class _CalculatorPageState extends State<CalculatorPage> {
   String expression = '';
   String result = '0';
+  bool scientific = false;
+  bool degree = true;
+
+  final List<String> history = [];
 
   void press(String value) {
     setState(() {
@@ -47,68 +52,131 @@ class _CalculatorPageState extends State<CalculatorPage> {
         }
       } else if (value == '=') {
         calculate();
+      } else if (value == 'x²') {
+        expression += '^2';
+      } else if (value == '√') {
+        expression += 'sqrt(';
+      } else if (value == 'sin' ||
+          value == 'cos' ||
+          value == 'tan' ||
+          value == 'log' ||
+          value == 'ln') {
+        expression += '$value(';
+      } else if (value == 'π') {
+        expression += 'pi';
+      } else if (value == 'e') {
+        expression += 'e';
+      } else if (value == '×') {
+        expression += '*';
+      } else if (value == '÷') {
+        expression += '/';
+      } else if (value == 'RAD/DEG') {
+        degree = !degree;
       } else {
         expression += value;
       }
     });
   }
 
-  
-void calculate() {
-  try {
-    if (expression.isEmpty) return;
+  void calculate() {
+    try {
+      if (expression.isEmpty) return;
 
-    String calculation = expression
-        .replaceAll('×', '*')
-        .replaceAll('÷', '/');
+      String calculation = expression;
 
-    // Convert percentages such as 50% to 50/100.
-    calculation = calculation.replaceAllMapped(
-      RegExp(r'(\d+\.?\d*)%'),
-      (match) => '(${match.group(1)}/100)',
-    );
+      calculation = calculation.replaceAll(
+        RegExp(r'sin\(([^()]*)\)'),
+        (match) {
+          double x = double.parse(match.group(1)!);
+          if (degree) x = x * math.pi / 180;
+          return math.sin(x).toString();
+        },
+      );
 
-    final parser = Parser();
-    final parsed = parser.parse(calculation);
+      calculation = calculation.replaceAll(
+        RegExp(r'cos\(([^()]*)\)'),
+        (match) {
+          double x = double.parse(match.group(1)!);
+          if (degree) x = x * math.pi / 180;
+          return math.cos(x).toString();
+        },
+      );
 
-    final answer = parsed.evaluate(
-      EvaluationType.REAL,
-      ContextModel(),
-    );
+      calculation = calculation.replaceAll(
+        RegExp(r'tan\(([^()]*)\)'),
+        (match) {
+          double x = double.parse(match.group(1)!);
+          if (degree) x = x * math.pi / 180;
+          return math.tan(x).toString();
+        },
+      );
 
-    if (!answer.isFinite) {
+      calculation = calculation.replaceAll(
+        RegExp(r'log\(([^()]*)\)'),
+        (match) => math.log(
+          double.parse(match.group(1)!),
+        ).toString(),
+      );
+
+      calculation = calculation.replaceAll(
+        RegExp(r'ln\(([^()]*)\)'),
+        (match) => math.log(
+          double.parse(match.group(1)!),
+        ).toString(),
+      );
+
+      calculation = calculation.replaceAll('×', '*');
+      calculation = calculation.replaceAll('÷', '/');
+
+      final parser = Parser();
+      final parsed = parser.parse(calculation);
+
+      final answer = parsed.evaluate(
+        EvaluationType.REAL,
+        ContextModel(),
+      );
+
+      if (!answer.isFinite) {
+        result = 'Error';
+      } else {
+        result = answer == answer.roundToDouble()
+            ? answer.toInt().toString()
+            : answer.toStringAsPrecision(10);
+
+        history.insert(0, '$expression = $result');
+
+        if (history.length > 30) {
+          history.removeLast();
+        }
+      }
+    } catch (_) {
       result = 'Error';
-    } else {
-      result = answer == answer.roundToDouble()
-          ? answer.toInt().toString()
-          : answer.toStringAsPrecision(10);
     }
-  } catch (_) {
-    result = 'Error';
   }
-}
 
   Widget buildButton(String text, {Color? color}) {
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.all(5),
+        padding: const EdgeInsets.all(4),
         child: SizedBox(
-          height: 65,
+          height: 58,
           child: ElevatedButton(
             onPressed: () => press(text),
             style: ElevatedButton.styleFrom(
               backgroundColor: color ?? surface,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(16),
               ),
               elevation: 0,
             ),
-            child: Text(
-              text,
-              style: const TextStyle(
-                fontSize: 23,
-                fontWeight: FontWeight.w600,
+            child: FittedBox(
+              child: Text(
+                text,
+                style: const TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ),
@@ -134,6 +202,56 @@ void calculate() {
     );
   }
 
+  void showHistory() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: surface,
+      builder: (context) {
+        return SizedBox(
+          height: 400,
+          child: Column(
+            children: [
+              const Padding(
+                padding: EdgeInsets.all(18),
+                child: Text(
+                  'Calculation History',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: rose,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: history.isEmpty
+                    ? const Center(
+                        child: Text('No history yet'),
+                      )
+                    : ListView.builder(
+                        itemCount: history.length,
+                        itemBuilder: (context, index) {
+                          return ListTile(
+                            title: Text(history[index]),
+                            onTap: () {
+                              setState(() {
+                                expression = history[index]
+                                    .split(' = ')[0];
+                                result = history[index]
+                                    .split(' = ')[1];
+                              });
+                              Navigator.pop(context);
+                            },
+                          );
+                        },
+                      ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -143,28 +261,68 @@ void calculate() {
         title: const Text(
           'CalcPro',
           style: TextStyle(
-            color: Colors.white,
             fontSize: 25,
             fontWeight: FontWeight.bold,
           ),
         ),
         actions: [
           IconButton(
-            onPressed: () {},
-            icon: const Icon(
-              Icons.science_outlined,
+            onPressed: showHistory,
+            icon: const Icon(Icons.history, color: rose),
+          ),
+          IconButton(
+            onPressed: () {
+              setState(() {
+                scientific = !scientific;
+              });
+            },
+            icon: Icon(
+              scientific
+                  ? Icons.calculate
+                  : Icons.science_outlined,
               color: rose,
             ),
+            tooltip: 'Switch calculator mode',
           ),
         ],
       ),
       body: SafeArea(
         child: Column(
           children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 5,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    scientific ? 'SCIENTIFIC MODE' : 'BASIC MODE',
+                    style: const TextStyle(
+                      color: rose,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  if (scientific)
+                    TextButton(
+                      onPressed: () {
+                        setState(() {
+                          degree = !degree;
+                        });
+                      },
+                      child: Text(
+                        degree ? 'DEG' : 'RAD',
+                        style: const TextStyle(color: rose),
+                      ),
+                    ),
+                ],
+              ),
+            ),
             Expanded(
               child: Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(25),
+                padding: const EdgeInsets.all(22),
                 alignment: Alignment.bottomRight,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
@@ -174,16 +332,16 @@ void calculate() {
                       expression,
                       style: const TextStyle(
                         color: Colors.white54,
-                        fontSize: 27,
+                        fontSize: 24,
                       ),
                     ),
-                    const SizedBox(height: 15),
+                    const SizedBox(height: 12),
                     FittedBox(
                       child: Text(
                         result,
                         style: const TextStyle(
                           color: rose,
-                          fontSize: 48,
+                          fontSize: 45,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -193,13 +351,17 @@ void calculate() {
               ),
             ),
             const Divider(color: Colors.white12),
-            const SizedBox(height: 10),
+            if (scientific) ...[
+              buildRow(['sin', 'cos', 'tan', '√']),
+              buildRow(['log', 'ln', 'x²', '^']),
+              buildRow(['π', 'e', '(', ')']),
+            ],
             buildRow(['AC', 'DEL', '%', '÷']),
             buildRow(['7', '8', '9', '×']),
             buildRow(['4', '5', '6', '-']),
             buildRow(['1', '2', '3', '+']),
             buildRow(['0', '.', '00', '=']),
-            const SizedBox(height: 15),
+            const SizedBox(height: 8),
           ],
         ),
       ),
