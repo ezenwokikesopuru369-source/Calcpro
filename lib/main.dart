@@ -174,7 +174,7 @@ calculation = calculation.replaceAllMapped(
     result = 'Error';
   }
 }
-      
+}
   Widget buildButton(String text, {Color? color}) {
     return Expanded(
       child: Padding(
