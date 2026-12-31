@@ -111,12 +111,15 @@ class _CalculatorPageState extends State<CalculatorPage> {
         },
       );
 
-      calculation = calculation.replaceAllMapped(
-        RegExp(r'log\(([^()]*)\)'),
-        (match) => math.log(
-          double.parse(match.group(1)!),
-        ).toString(),
-      );
+      
+calculation = calculation.replaceAllMapped(
+  RegExp(r'log\(([^()]*)\)'),
+  (match) => (
+    math.log(
+      double.parse(match.group(1)!),
+    ) / math.ln10
+  ).toString(),
+);
 
       calculation = calculation.replaceAllMapped(
         RegExp(r'ln\(([^()]*)\)'),
