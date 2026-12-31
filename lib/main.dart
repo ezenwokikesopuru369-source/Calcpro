@@ -37,6 +37,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
   String result = '0';
   bool scientific = false;
   bool degree = true;
+  bool showOnlyAnswer = false;
 
   final List<String> history = [];
 
