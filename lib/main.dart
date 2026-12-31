@@ -561,7 +561,7 @@ calculation = calculation.replaceAllMapped(
   Text(
     expression,
     style: const TextStyle(
-      color: Colors.white54,
+      color: mutedTextColor,
       fontSize: 24,
     ),
   ),
