@@ -93,7 +93,7 @@ void press(String value) {
   });
 }
 
-  void calculate() {
+  void calculate({bool saveHistory = true}) {
     try {
       if (expression.isEmpty) return;
 
@@ -161,10 +161,12 @@ calculation = calculation.replaceAllMapped(
             ? answer.toInt().toString()
             : answer.toStringAsPrecision(10);
 
-        history.insert(0, '$expression = $result');
+        if (saveHistory) {
+  history.insert(0, '$expression = $result');
 
-        if (history.length > 30) {
-          history.removeLast();
+  if (history.length > 30) {
+    history.removeLast();
+  }
         }
       }
     } catch (_) {
