@@ -303,21 +303,27 @@ calculation = calculation.replaceAllMapped(
   }
 
   Widget buildRow(List<String> buttons) {
-    return Row(
-      children: buttons.map((button) {
-        Color? color;
+  return Row(
+    children: buttons.map((button) {
+      Color? color;
 
-        if (button == '=' ||
-            ['+', '-', '×', '÷'].contains(button)) {
-          color = rose;
-        } else if (['AC', 'DEL', '%'].contains(button)) {
-          color = const Color(0xFF303030);
-        }
+      if (button == '=' ||
+          ['+', '-', '×', '÷'].contains(button)) {
+        color = rose;
+      } else if (['AC', 'DEL', '%'].contains(button)) {
+        color = selectedTheme == 1
+            ? const Color(0xFFE8E8E8)
+            : selectedTheme == 2
+                ? const Color(0xFF263D30)
+                : const Color(0xFF303030);
+      } else {
+        color = surface;
+      }
 
-        return buildButton(button, color: color);
-      }).toList(),
-    );
-  }
+      return buildButton(button, color: color);
+    }).toList(),
+  );
+}
   void showThemeSelector() {
   showModalBottomSheet(
     context: context,
