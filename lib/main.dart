@@ -170,10 +170,11 @@ calculation = calculation.replaceAllMapped(
         }
       }
     } catch (_) {
-      result = 'Error';
-    }
+  if (saveHistory) {
+    result = 'Error';
   }
-
+}
+      
   Widget buildButton(String text, {Color? color}) {
     return Expanded(
       child: Padding(
