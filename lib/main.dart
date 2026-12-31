@@ -484,42 +484,40 @@ calculation = calculation.replaceAllMapped(
   child: Scaffold(
       backgroundColor: background,
       appBar: AppBar(
-        backgroundColor: background,
-        title: Text(
-  'CalcPro',
-  style: TextStyle(
-    fontSize: 25,
-    fontWeight: FontWeight.bold,
-    color: textColor,
-  ),
-);
-        actions: [
-        actions: [
-  IconButton(
-    onPressed: showThemeSelector,
-    icon: Icon(Icons.palette_outlined, color: rose),
-    tooltip: 'Change theme',
-  ),
-  IconButton(
-    onPressed: showHistory,
-    icon: Icon(Icons.history, color: rose),
-  ),
-  IconButton(
-    onPressed: () {
-      setState(() {
-        scientific = !scientific;
-      });
-    },
-    icon: Icon(
-      scientific
-          ? Icons.calculate
-          : Icons.science_outlined,
-      color: rose,
+  backgroundColor: background,
+  title: Text(
+    'CalcPro',
+    style: TextStyle(
+      fontSize: 25,
+      fontWeight: FontWeight.bold,
+      color: textColor,
     ),
-    tooltip: 'Switch calculator mode',
   ),
-],
+  actions: [
+    IconButton(
+      onPressed: showThemeSelector,
+      icon: Icon(Icons.palette_outlined, color: rose),
+    ),
+    IconButton(
+      onPressed: showHistory,
+      icon: Icon(Icons.history, color: rose),
+    ),
+    IconButton(
+      onPressed: () {
+        setState(() {
+          scientific = !scientific;
+        });
+      },
+      icon: Icon(
+        scientific
+            ? Icons.calculate
+            : Icons.science_outlined,
+        color: rose,
       ),
+      tooltip: 'Switch calculator mode',
+    ),
+  ],
+),
       body: SafeArea(
         child: Column(
           children: [
