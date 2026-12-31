@@ -40,43 +40,58 @@ class _CalculatorPageState extends State<CalculatorPage> {
 
   final List<String> history = [];
 
-  void press(String value) {
-    setState(() {
-      if (value == 'AC') {
-        expression = '';
-        result = '0';
-      } else if (value == 'DEL') {
-        if (expression.isNotEmpty) {
-          expression =
-              expression.substring(0, expression.length - 1);
-        }
-      } else if (value == '=') {
-        calculate();
-      } else if (value == 'x²') {
-        expression += '^2';
-      } else if (value == '√') {
-        expression += 'sqrt(';
-      } else if (value == 'sin' ||
-          value == 'cos' ||
-          value == 'tan' ||
-          value == 'log' ||
-          value == 'ln') {
-        expression += '$value(';
-      } else if (value == 'π') {
-        expression += 'pi';
-      } else if (value == 'e') {
-        expression += 'e';
-      } else if (value == '×') {
-        expression += '*';
-      } else if (value == '÷') {
-        expression += '/';
-      } else if (value == 'RAD/DEG') {
-        degree = !degree;
-      } else {
-        expression += value;
+  
+void press(String value) {
+  setState(() {
+    if (value == 'AC') {
+      expression = '';
+      result = '0';
+    } else if (value == 'DEL') {
+      if (expression.isNotEmpty) {
+        expression =
+            expression.substring(0, expression.length - 1);
       }
-    });
-  }
+
+      if (expression.isEmpty) {
+        result = '0';
+      } else {
+        calculate(saveHistory: false);
+      }
+    } else if (value == '=') {
+      calculate();
+    } else if (value == 'x²') {
+      expression += '^2';
+      calculate(saveHistory: false);
+    } else if (value == '√') {
+      expression += 'sqrt(';
+    } else if (value == 'sin' ||
+        value == 'cos' ||
+        value == 'tan' ||
+        value == 'log' ||
+        value == 'ln') {
+      expression += '$value(';
+    } else if (value == 'π') {
+      expression += 'pi';
+    } else if (value == 'e') {
+      expression += 'e';
+    } else if (value == '×') {
+      expression += '*';
+    } else if (value == '÷') {
+      expression += '/';
+    } else if (value == 'RAD/DEG') {
+      degree = !degree;
+    } else {
+      expression += value;
+    }
+
+    if (value != 'AC' &&
+        value != 'DEL' &&
+        value != '=' &&
+        expression.isNotEmpty) {
+      calculate(saveHistory: false);
+    }
+  });
+}
 
   void calculate() {
     try {
