@@ -474,50 +474,50 @@ calculation = calculation.replaceAllMapped(
     },
   );
   }
-  
-  @override
-  Widget build(BuildContext context) {
-     return Theme(
-  data: selectedTheme == 1
-      ? ThemeData.light()
-      : ThemeData.dark(),
-  child: Scaffold(
+
+@override
+Widget build(BuildContext context) {
+  return Theme(
+    data: selectedTheme == 1
+        ? ThemeData.light()
+        : ThemeData.dark(),
+    child: Scaffold(
       backgroundColor: background,
       appBar: AppBar(
-  backgroundColor: background,
-  title: Text(
-    'CalcPro',
-    style: TextStyle(
-      fontSize: 25,
-      fontWeight: FontWeight.bold,
-      color: textColor,
-    ),
-  ),
-  actions: [
-    IconButton(
-      onPressed: showThemeSelector,
-      icon: Icon(Icons.palette_outlined, color: rose),
-    ),
-    IconButton(
-      onPressed: showHistory,
-      icon: Icon(Icons.history, color: rose),
-    ),
-    IconButton(
-      onPressed: () {
-        setState(() {
-          scientific = !scientific;
-        });
-      },
-      icon: Icon(
-        scientific
-            ? Icons.calculate
-            : Icons.science_outlined,
-        color: rose,
+        backgroundColor: background,
+        title: Text(
+          'CalcPro',
+          style: TextStyle(
+            fontSize: 25,
+            fontWeight: FontWeight.bold,
+            color: textColor,
+          ),
+        ),
+        actions: [
+          IconButton(
+            onPressed: showThemeSelector,
+            icon: Icon(Icons.palette_outlined, color: rose),
+          ),
+          IconButton(
+            onPressed: showHistory,
+            icon: Icon(Icons.history, color: rose),
+          ),
+          IconButton(
+            onPressed: () {
+              setState(() {
+                scientific = !scientific;
+              });
+            },
+            icon: Icon(
+              scientific
+                  ? Icons.calculate
+                  : Icons.science_outlined,
+              color: rose,
+            ),
+            tooltip: 'Switch calculator mode',
+          ),
+        ],
       ),
-      tooltip: 'Switch calculator mode',
-    ),
-  ],
-),
       body: SafeArea(
         child: Column(
           children: [
@@ -531,7 +531,7 @@ calculation = calculation.replaceAllMapped(
                 children: [
                   Text(
                     scientific ? 'SCIENTIFIC MODE' : 'BASIC MODE',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: rose,
                       fontWeight: FontWeight.bold,
                     ),
@@ -545,7 +545,7 @@ calculation = calculation.replaceAllMapped(
                       },
                       child: Text(
                         degree ? 'DEG' : 'RAD',
-                        style: const TextStyle(color: rose),
+                        style: TextStyle(color: rose),
                       ),
                     ),
                 ],
@@ -561,18 +561,18 @@ calculation = calculation.replaceAllMapped(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     if (!showOnlyAnswer)
-  Text(
-    expression,
-    style: const TextStyle(
-      color: mutedTextColor,
-      fontSize: 24,
-    ),
-  ),
+                      Text(
+                        expression,
+                        style: TextStyle(
+                          color: mutedTextColor,
+                          fontSize: 24,
+                        ),
+                      ),
                     const SizedBox(height: 12),
                     FittedBox(
                       child: Text(
                         result,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: rose,
                           fontSize: 45,
                           fontWeight: FontWeight.bold,
@@ -583,7 +583,11 @@ calculation = calculation.replaceAllMapped(
                 ),
               ),
             ),
-            const Divider(color: Colors.white12),
+            Divider(
+              color: selectedTheme == 1
+                  ? Colors.black12
+                  : Colors.white12,
+            ),
             if (scientific) ...[
               buildRow(['sin', 'cos', 'tan', '√']),
               buildRow(['log', 'ln', 'x²', '^']),
@@ -598,6 +602,6 @@ calculation = calculation.replaceAllMapped(
           ],
         ),
       ),
-    );
-  }
+    ),
+  );
 }
