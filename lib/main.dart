@@ -391,7 +391,6 @@ calculation = calculation.replaceAllMapped(
     },
   );
   }
-  
   void showHistory() {
   showModalBottomSheet(
     context: context,
@@ -410,15 +409,8 @@ calculation = calculation.replaceAllMapped(
                         MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                       'Calculation History',
-                      style: TextStyle(
-                       fontSize: 20,
-                       fontWeight: FontWeight.bold,
-                       color: rose,
-                     ),
-                  ),
-                        
-                        
+                        'Calculation History',
+                        style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                           color: rose,
@@ -426,15 +418,14 @@ calculation = calculation.replaceAllMapped(
                       ),
                       TextButton(
                         onPressed: () {
-                         setState(() {
-                          history.clear();
-                        });
+                          setState(() {
+                            history.clear();
+                          });
 
                           saveHistoryToStorage();
                           modalSetState(() {});
-                     },    
-                        
-                        child: const Text(
+                        },
+                        child: Text(
                           'Clear All',
                           style: TextStyle(color: rose),
                         ),
@@ -453,7 +444,7 @@ calculation = calculation.replaceAllMapped(
                             return ListTile(
                               title: Text(history[index]),
                               trailing: IconButton(
-                                icon: const Icon(
+                                icon: Icon(
                                   Icons.delete_outline,
                                   color: rose,
                                 ),
@@ -461,6 +452,7 @@ calculation = calculation.replaceAllMapped(
                                   setState(() {
                                     history.removeAt(index);
                                   });
+
                                   saveHistoryToStorage();
                                   modalSetState(() {});
                                 },
@@ -473,6 +465,7 @@ calculation = calculation.replaceAllMapped(
                                       .split(' = ')[1];
                                   showOnlyAnswer = false;
                                 });
+
                                 Navigator.pop(context);
                               },
                             );
@@ -487,7 +480,6 @@ calculation = calculation.replaceAllMapped(
     },
   );
 }
-
 @override
 Widget build(BuildContext context) {
   return Theme(
