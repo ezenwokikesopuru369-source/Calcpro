@@ -17,7 +17,26 @@ workflows:
       - name: Generate Android project
         script: |
           flutter create --platforms=android --org com.calcpro .
+      - name: Configure AdMob
+        script: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
 
+          path = Path("android/app/src/main/AndroidManifest.xml")
+          ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
+
+          tree = ET.parse(path)
+          root = tree.getroot()
+          ns = "{http://schemas.android.com/apk/res/android}"
+          application = root.find("application")
+
+          meta = ET.SubElement(application, "meta-data")
+          meta.set(ns + "name", "com.google.android.gms.ads.APPLICATION_ID")
+          meta.set(ns + "value", "ca-app-pub-3940256099942544~3347511713")
+
+          tree.write(path, encoding="utf-8", xml_declaration=True)
+          PY
       - name: Get Flutter packages
         script: |
           flutter pub get
