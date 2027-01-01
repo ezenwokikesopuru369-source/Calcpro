@@ -409,9 +409,16 @@ calculation = calculation.replaceAllMapped(
                     mainAxisAlignment:
                         MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'Calculation History',
-                        style: TextStyle(
+                      Text(
+                       'Calculation History',
+                      style: TextStyle(
+                       fontSize: 20,
+                       fontWeight: FontWeight.bold,
+                       color: rose,
+                     ),
+                  ),
+                        
+                        
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                           color: rose,
