@@ -17,7 +17,7 @@ workflows:
       - name: Generate Android project
         script: |
           flutter create --platforms=android --org com.calcpro .
-            - name: Configure AdMob
+      - name: Configure AdMob
         script: |
           python3 - <<'PY'
           from pathlib import Path
