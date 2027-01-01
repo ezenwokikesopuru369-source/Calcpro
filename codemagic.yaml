@@ -11,6 +11,9 @@ workflows:
       java: 21
 
     scripts:
+      - name: Check Flutter Version
+        script: |
+          flutter --version
       - name: Generate Android project
         script: |
           flutter create --platforms=android --org com.calcpro .
