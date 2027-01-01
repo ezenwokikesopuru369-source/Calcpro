@@ -486,7 +486,7 @@ calculation = calculation.replaceAllMapped(
       );
     },
   );
-  }
+}
 
 @override
 Widget build(BuildContext context) {
