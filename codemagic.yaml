@@ -17,7 +17,7 @@ workflows:
       - name: Generate Android project
         script: |
           flutter create --platforms=android --org com.calcpro .
-      - name: Configure AdMob
+            - name: Configure AdMob
         script: |
           python3 - <<'PY'
           from pathlib import Path
@@ -31,15 +31,19 @@ workflows:
           ns = "{http://schemas.android.com/apk/res/android}"
           application = root.find("application")
 
+          if application is None:
+              raise Exception("Application tag not found")
+
           meta = None
 
-for item in application.findall("meta-data"):
-    if item.get(ns + "name") == "com.google.android.gms.ads.APPLICATION_ID":
-        meta = item
-        break
+          for item in application.findall("meta-data"):
+              if item.get(ns + "name") == "com.google.android.gms.ads.APPLICATION_ID":
+                  meta = item
+                  break
 
-if meta is None:
-    meta = ET.SubElement(application, "meta-data")
+          if meta is None:
+              meta = ET.SubElement(application, "meta-data")
+
           meta.set(ns + "name", "com.google.android.gms.ads.APPLICATION_ID")
           meta.set(ns + "value", "ca-app-pub-3940256099942544~3347511713")
 
