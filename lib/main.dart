@@ -4,8 +4,11 @@ import 'package:math_expressions/math_expressions.dart';
 import 'dart:math' as math;
 import 'package:shared_preferences/shared_preferences.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await MobileAds.instance.initialize();
+
   runApp(const CalcProApp());
 }
 
