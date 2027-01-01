@@ -55,6 +55,9 @@ workflows:
       - name: Get Flutter packages
         script: |
           flutter pub get
+      - name: Generate CalcPro App Icon
+        script: |
+          dart run flutter_launcher_icons
 
       - name: Build CalcPro APK
         script: |
